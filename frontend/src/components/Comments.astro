@@ -1,0 +1,22 @@
+---
+const { fr } = Astro.props;
+---
+<section class="comments" aria-labelledby="comments-heading">
+  <h2 id="comments-heading">{fr ? 'Commentaires' : 'Comments'}</h2>
+  <p>{fr ? 'Partagez vos idées avec la communauté sur GitHub.' : 'Share your thoughts with the community on GitHub.'}</p>
+  <script src="https://giscus.app/client.js"
+    data-repo="Rust-Cameroon/newsletter"
+    data-repo-id="R_kgDOM8yp9A"
+    data-category="Announcements"
+    data-category-id="DIC_kwDOM8yp9M4DMfav"
+    data-mapping="pathname"
+    data-strict="1"
+    data-reactions-enabled="1"
+    data-emit-metadata="0"
+    data-input-position="bottom"
+    data-theme="light"
+    data-lang={fr ? 'fr' : 'en'}
+    data-loading="lazy"
+    crossorigin="anonymous"
+    async></script>
+</section>

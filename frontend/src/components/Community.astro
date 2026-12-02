@@ -1,0 +1,34 @@
+---
+import { getCollection } from 'astro:content';
+const { lang, base } = Astro.props;
+const fr = lang === 'fr';
+const t = (en: string, local: string) => fr ? local : en;
+const activities = (await getCollection('activities')).filter(e => e.id.startsWith(lang+'/')).sort((a,b) => (b.data.date?.valueOf() ?? 0)-(a.data.date?.valueOf() ?? 0));
+const events = (await getCollection('events')).filter(e => e.id.startsWith(lang+'/')).sort((a,b) => a.data.date.valueOf()-b.data.date.valueOf());
+const siteBase = import.meta.env.BASE_URL.replace(/\/$/, '');
+const imageUrl = (path: string) => path.startsWith('/uploads/') ? siteBase + path : path;
+const date = (value: Date) => value.toLocaleDateString(fr ? 'fr-FR' : 'en-GB', {day:'numeric',month:'long',year:'numeric',timeZone:'Africa/Douala'});
+---
+<div class="community">
+<section class="community-hero">
+  <div><p class="eyebrow"><i></i>{t('RUST CAMEROON','RUST CAMEROUN')}</p><h1>{t('Build together.','Construire ensemble.')}<br/><em>{t('Grow together.','Grandir ensemble.')}</em></h1><p class="lead">{t('Meet the people sharing Rust across Cameroon. Explore our gatherings, projects, and the stories we create together.','Rencontrez les personnes qui font vivre Rust au Cameroun. Découvrez nos rencontres, projets et histoires communes.')}</p><a class="button" href="https://github.com/Rust-Cameroon">{t('Join us on GitHub','Rejoignez-nous sur GitHub')}</a></div>
+  <img class="community-photo" src={imageUrl('/uploads/hackfest-2025/group.jpg')}
+    width="1024" height="768"
+    alt={t('Rust Cameroon members gathered outdoors at 237 Hackfest', 'Des membres de Rust Cameroun réunis en plein air au 237 Hackfest')}/>
+</section>
+<nav class="community-nav" aria-label={t('Community sections','Sections de la communauté')}><a href="#events">{t('Events','Événements')}</a><a href="#activities">{t('Activities','Activités')}</a></nav>
+<section id="events" class="community-section"><div class="section-head"><div><p class="eyebrow"><i></i>{t('GET TOGETHER','SE RENCONTRER')}</p><h2>{t('Events','Événements')}</h2></div><a href={base+'/events/'}>{t('All events','Tous les événements')}</a></div>
+{events.length ? <div class="community-list">{events.slice(0,3).map(event => <a href={base+'/events/'+event.id.slice(3)+'/'}><time>{date(event.data.date)}</time><strong>{event.data.title}</strong><span>{event.data.location}</span></a>)}</div> : <p class="empty">{t('New events will be announced here.','Les prochains événements seront annoncés ici.')}</p>}
+</section>
+<section id="activities" class="community-section"><div class="section-head"><div><p class="eyebrow"><i></i>{t('WHAT WE DO','NOS ACTIVITÉS')}</p><h2>{t('From the community','Au cœur de la communauté')}</h2></div></div>
+{activities.length ? <div class="activity-list">{activities.map(activity => <article class="activity-feature">
+  {activity.data.date && <time class="meta">{date(activity.data.date)}</time>}
+  <h3><a href={base+'/community/activities/'+activity.id.slice(3)+'/'}>{activity.data.title}</a></h3>
+  <p>{activity.data.description}</p>
+  <div class="activity-gallery">
+    {activity.data.image && <img src={imageUrl(activity.data.image)} alt={activity.data.title} loading="lazy"/>}
+    {activity.data.gallery?.map(photo => <img src={imageUrl(photo.image)} alt={photo.alt} loading="lazy"/>)}
+  </div>
+</article>)}</div> : <p class="empty">{t('Meetups, workshops, and projects will be featured here.','Rencontres, ateliers et projets seront présentés ici.')}</p>}
+</section>
+</div>

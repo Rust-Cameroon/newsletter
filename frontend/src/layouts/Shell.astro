@@ -1,0 +1,29 @@
+---
+import '@fontsource/dm-sans/latin-400.css';
+import '@fontsource/dm-sans/latin-700.css';
+import '@fontsource/barlow-condensed/latin-700.css';
+import '@fontsource/space-mono/latin-400.css';
+import '../styles/site.css';
+const { lang, title, description, alternate, section } = Astro.props;
+const fr = lang === 'fr';
+const siteBase = import.meta.env.BASE_URL.replace(/\/$/, '');
+const base = siteBase + (fr ? '/fr' : '');
+const links = [['community', fr ? 'Communauté' : 'Community'], ['blog', 'Journal'], ['events', fr ? 'Événements' : 'Events'], ['about', fr ? 'À propos' : 'About']];
+---
+<!doctype html>
+<html lang={lang}><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="description" content={description}/><title>{title} · Rust Cameroon</title>
+<link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)}/><link rel="alternate" hreflang={fr ? "en" : "fr"} href={new URL(alternate, Astro.site)}/>
+<link rel="icon" href={siteBase + "/assets/rustcm.svg"}/><link rel="alternate" type="application/rss+xml" title={fr ? "Articles Rust Cameroun" : "Rust Cameroon articles"} href={base + "/rss.xml"}/>
+</head><body>
+<a class="skip" href="#main">{fr ? 'Aller au contenu' : 'Skip to content'}</a>
+<header class="mast"><div class="wrap bar">
+<a class="brand" href={base+'/'}><img src={siteBase + "/assets/rustcm.svg"} alt="" width="42" height="42"/>Rust Cameroon</a>
+<nav aria-label={fr ? 'Navigation principale' : 'Main navigation'}>{links.map(([path,label])=><a aria-current={section===path?'page':undefined} href={base+'/'+path+'/'}>{label}</a>)}</nav>
+<a class="subscribe-link" href={base + "/rss.xml"}>{fr ? "Suivre les articles" : "Get article updates"}</a>
+<a class="lang" href={alternate} lang={fr?'en':'fr'} hreflang={fr?'en':'fr'} aria-label={fr?'Read in English':'Lire en français'}>{fr?'EN':'FR'}</a>
+</div></header>
+<main id="main" class="wrap"><slot/></main>
+<footer><div class="wrap bar"><a class="brand" href={base+'/'}>Rust Cameroon</a><div><a href="https://github.com/Rust-Cameroon">GitHub</a><a href={siteBase + "/admin/"}>{fr?'Rédaction':'Editorial desk'}</a></div></div></footer>
+</body></html>
