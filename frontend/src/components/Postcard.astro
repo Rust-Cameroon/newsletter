@@ -1,0 +1,10 @@
+---
+const { fr } = Astro.props;
+const siteBase = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<div class="postcard" role="img" aria-label={fr?'Carte postale de Ferris, la mascotte de Rust':'Postcard featuring Ferris, the Rust mascot'}>
+  <div class="post-top"><span>CARTE POSTALE</span><span>CMR</span></div>
+  <div class="stamp"><div class="stamp-face"><span>CAMEROUN</span><img src={siteBase + "/assets/ferris.png"} width="460" height="307" alt=""/><b>FERRIS</b></div></div>
+  <div class="postmark" aria-hidden="true">POSTES<br/><strong>CM</strong><br/>CAMEROUN</div>
+  <div class="post-bottom"><span>RUST CAMEROON</span><i></i></div>
+</div>

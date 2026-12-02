@@ -1,0 +1,59 @@
+backend:
+  name: github
+  repo: Rust-Cameroon/newsletter
+  branch: main
+local_backend: true
+publish_mode: editorial_workflow
+media_folder: frontend/public/uploads
+public_folder: /newsletter/uploads
+collections:
+  - name: articles_en
+    label: "Articles (EN)"
+    folder: frontend/src/content/articles/en
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: description, label: Summary, widget: text }
+      - { name: date, label: Date, widget: datetime }
+      - { name: image, label: Cover image, widget: image, required: false }
+      - { name: category, label: Category, widget: string }
+      - { name: author, label: Author, widget: string }
+      - { name: body, label: Body, widget: markdown }
+  - name: articles_fr
+    label: "Articles (FR)"
+    folder: frontend/src/content/articles/fr
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: description, label: Summary, widget: text }
+      - { name: date, label: Date, widget: datetime }
+      - { name: image, label: Cover image, widget: image, required: false }
+      - { name: category, label: Category, widget: string }
+      - { name: author, label: Author, widget: string }
+      - { name: body, label: Body, widget: markdown }
+  - name: events_en
+    label: "Events (EN)"
+    folder: frontend/src/content/events/en
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: description, label: Summary, widget: text }
+      - { name: date, label: Date, widget: datetime }
+      - { name: image, label: Cover image, widget: image, required: false }
+      - { name: location, label: Location, widget: string }
+      - { name: body, label: Body, widget: markdown }
+  - name: events_fr
+    label: "Events (FR)"
+    folder: frontend/src/content/events/fr
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: description, label: Summary, widget: text }
+      - { name: date, label: Date, widget: datetime }
+      - { name: image, label: Cover image, widget: image, required: false }
+      - { name: location, label: Location, widget: string }
+      - { name: body, label: Body, widget: markdown }

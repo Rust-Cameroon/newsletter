@@ -4,3 +4,6 @@ backend/.env
 frontend/.env
 backend/.dockerignore
 .idea/
+frontend/.astro/
+frontend/dist/
+backend/
