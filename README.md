@@ -13,7 +13,7 @@ npm run dev
 npm run cms
 ```
 
-Open `http://localhost:4321/newsletter/` and the local editorial desk at `http://localhost:4321/newsletter/admin/`. The CMS proxy must run while editing locally. `npm run build` generates the site in `frontend/dist`.
+Open `http://localhost:4321/` and the local editorial desk at `http://localhost:4321/admin/`. The CMS proxy must run while editing locally. `npm run build` generates the site in `frontend/dist`.
 
 Articles and events live in `frontend/src/content/{articles,events}/{en,fr}`. Decap stores uploaded images in `frontend/public/uploads`; those images are committed with the content.
 
