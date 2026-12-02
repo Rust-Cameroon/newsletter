@@ -3,7 +3,6 @@ import { getCollection } from 'astro:content';
 const { lang, base } = Astro.props;
 const fr = lang === 'fr';
 const t = (en: string, local: string) => fr ? local : en;
-const members = (await getCollection('members')).filter(e => e.id.startsWith(lang+'/'));
 const activities = (await getCollection('activities')).filter(e => e.id.startsWith(lang+'/')).sort((a,b) => (b.data.date?.valueOf() ?? 0)-(a.data.date?.valueOf() ?? 0));
 const events = (await getCollection('events')).filter(e => e.id.startsWith(lang+'/')).sort((a,b) => a.data.date.valueOf()-b.data.date.valueOf());
 const articles = (await getCollection('articles')).filter(e => e.id.startsWith(lang+'/')).sort((a,b) => b.data.date.valueOf()-a.data.date.valueOf());
@@ -14,15 +13,11 @@ const date = (value: Date) => value.toLocaleDateString(fr ? 'fr-FR' : 'en-GB', {
 <div class="community">
 <section class="community-hero">
   <div><p class="eyebrow"><i></i>{t('RUST CAMEROON','RUST CAMEROUN')}</p><h1>{t('Build together.','Construire ensemble.')}<br/><em>{t('Grow together.','Grandir ensemble.')}</em></h1><p class="lead">{t('Meet the people sharing Rust across Cameroon. Explore our gatherings, projects, and the stories we create together.','Rencontrez les personnes qui font vivre Rust au Cameroun. Découvrez nos rencontres, projets et histoires communes.')}</p><a class="button" href="https://github.com/Rust-Cameroon">{t('Join us on GitHub','Rejoignez-nous sur GitHub')}</a></div>
-  <div class="community-mark" aria-hidden="true"><span>R</span><small>CAMEROON<br/>COMMUNITY</small></div>
+  <img class="community-photo" src={imageUrl('/uploads/hackfest-2025/group.jpg')}
+    width="1024" height="768"
+    alt={t('Rust Cameroon members gathered outdoors at 237 Hackfest', 'Des membres de Rust Cameroun réunis en plein air au 237 Hackfest')}/>
 </section>
-<nav class="community-nav" aria-label={t('Community sections','Sections de la communauté')}><a href="#members">{t('Members','Membres')}</a><a href="#events">{t('Events','Événements')}</a><a href="#activities">{t('Activities','Activités')}</a><a href="#stories">{t('Stories','Articles')}</a></nav>
-<section id="members" class="community-section"><div class="section-head"><div><p class="eyebrow"><i></i>{t('THE PEOPLE','LES PERSONNES')}</p><h2>{t('Community members','Membres de la communauté')}</h2></div></div>
-{members.length ? <div class="member-grid">{members.map(member => <article class="member-card">
-{member.data.image ? <img src={imageUrl(member.data.image)} alt={member.data.name} loading="lazy"/> : <div class="member-monogram" aria-hidden="true">{member.data.name.charAt(0)}</div>}
-<div><p class="meta">{member.data.location}</p><h3><a href={base+'/community/members/'+member.id.slice(3)+'/'}>{member.data.name}</a></h3><p class="member-role">{member.data.role}</p><p>{member.data.bio}</p>{member.data.link && <a href={member.data.link}>{t('View profile','Voir le profil')}</a>}</div>
-</article>)}</div> : <p class="empty">{t('Member profiles will appear here as the community shares them.','Les profils des membres apparaîtront ici au fil des contributions.')}</p>}
-</section>
+<nav class="community-nav" aria-label={t('Community sections','Sections de la communauté')}><a href="#events">{t('Events','Événements')}</a><a href="#activities">{t('Activities','Activités')}</a><a href="#stories">{t('Stories','Articles')}</a></nav>
 <section id="events" class="community-section"><div class="section-head"><div><p class="eyebrow"><i></i>{t('GET TOGETHER','SE RENCONTRER')}</p><h2>{t('Events','Événements')}</h2></div><a href={base+'/events/'}>{t('All events','Tous les événements')}</a></div>
 {events.length ? <div class="community-list">{events.slice(0,3).map(event => <a href={base+'/events/'+event.id.slice(3)+'/'}><time>{date(event.data.date)}</time><strong>{event.data.title}</strong><span>{event.data.location}</span></a>)}</div> : <p class="empty">{t('New events will be announced here.','Les prochains événements seront annoncés ici.')}</p>}
 </section>
