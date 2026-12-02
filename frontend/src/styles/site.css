@@ -59,6 +59,7 @@ h2 { font-size: clamp(2.3rem,4vw,3.5rem); }
 .card h3 { font-size:clamp(1.8rem,3vw,2.7rem); margin:.9rem 0 .55rem; }
 .card > p:last-child { max-width:50ch; }
 .about,.article { max-width:760px; padding-block:3.5rem 5rem; }
+.journal-article { margin-inline:auto; }
 .about h1,.article h1 { margin-block:1rem; }
 .article .meta,.article .eyebrow { margin-top:1.5rem; }
 .prose { margin-top:2rem; border-top:1px solid var(--rule); padding-top:1rem; }
@@ -111,11 +112,6 @@ footer .bar div { display:flex; gap:1.25rem; }
  .community-list a { grid-template-columns:1fr; gap:.25rem; }
 }
 
-.subscribe-link { font-size:.86rem; font-weight:700; text-align:center; text-decoration:none; background:var(--rust); color:white; padding:.55rem .8rem; border-radius:.2rem; }
-.subscribe-link:hover { color:white; background:var(--ink); }
-.feed-link { display:inline-block; margin-left:1rem; font-weight:700; }
-@media(max-width:950px) { .mast nav { gap:1rem; } .subscribe-link { order:4; } }
-@media(max-width:700px) { .subscribe-link { order:2; margin-left:auto; } .lang { order:2; margin-left:0; } .mast nav { order:3; } .feed-link { margin:.9rem 0 0; display:block; } }
 .prose img { display:block; width:100%; height:auto; margin:1.5rem 0 .4rem; }
 
 .activity-list { display:grid; gap:3rem; }

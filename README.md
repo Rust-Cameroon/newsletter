@@ -21,13 +21,9 @@ Articles, events, members, and activities live in `frontend/src/content/{article
 
 The [Pages workflow](.github/workflows/deploy.yml) builds and deploys on changes to `main`. Set the repository's Pages source to **GitHub Actions**. The workflow uses the project path `/newsletter/`. For a custom domain, update Astro's `site` and `base` settings, the CMS media URL, and the sitemap URL before switching DNS.
 
-Decap uses the GitHub backend with an editorial workflow. Production editing requires a GitHub OAuth authentication service for the `Rust-Cameroon/newsletter` repository. GitHub Pages cannot run that service, so it must be hosted separately or supplied by a Decap-compatible provider. Editors need repository write access. Published content commits to GitHub and triggers the Pages workflow.
+Production editors sign in through Decap Turbo. Grant editors access to the Turbo site and register its production admin URL in the Turbo dashboard. Published content commits to GitHub and triggers the Pages workflow.
 
 The earlier checked-in post and event JSON files were empty. If a production server holds content, export and migrate it to Markdown before retiring that server.
-
-## Article subscriptions
-
-The English and French article feeds are available at `/rss.xml` and `/fr/rss.xml`. The subscribe links on the site open the corresponding feed, which updates when a new article is published. Readers can follow it in an RSS reader that provides notifications. Email newsletters require a feed-to-email provider and a public signup page. No email service is connected yet.
 
 ## Comments
 

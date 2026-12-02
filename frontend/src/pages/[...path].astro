@@ -44,7 +44,7 @@ const date = (d:Date)=>d.toLocaleDateString(fr?'fr-FR':'en-GB',{timeZone:'Africa
 {!section && <section class="hero">
 <div><p class="eyebrow"><i></i>{t('THE COMMUNITY JOURNAL','LE JOURNAL COMMUNAUTAIRE')}</p>
 <h1>{t('Rust, from','Rust, depuis')}<br/><em>{t('Cameroon.','le Cameroun.')}</em></h1>
-<p class="lead">{intro}</p><a class="button" href={base+'/blog/'}>{t('Explore the journal','Explorer le journal')}</a><a class="feed-link" href={base+'/rss.xml'}>{t('Subscribe to new articles via RSS','Suivre les nouveaux articles par RSS')}</a></div>
+<p class="lead">{intro}</p><a class="button" href={base+'/blog/'}>{t('Explore the journal','Explorer le journal')}</a></div>
 <Postcard {fr}/></section>}
 {communityDetail && current && Content ? <article class="article">
 <a class="back" href={base+'/community/'}>{t('Community','Communauté')}</a>
@@ -55,7 +55,7 @@ const date = (d:Date)=>d.toLocaleDateString(fr?'fr-FR':'en-GB',{timeZone:'Africa
 <div class="prose"><Content/></div>
 {'gallery' in current.data && current.data.gallery && <div class="activity-gallery">{current.data.gallery.map(photo => <img src={imageUrl(photo.image)} alt={photo.alt} loading="lazy"/>)}</div>}
 </article>
-: current && Content ? <article class="article">
+: current && Content ? <article class:list={['article', { 'journal-article': section === 'blog' }]}>
 <a class="back" href={base+'/'+section+'/'}>{isEvent?t('All events','Tous les événements'):t('All articles','Tous les articles')}</a>
 <p class="eyebrow"><i></i>{'category' in current.data ? current.data.category : current.data.location}</p>
 <h1>{current.data.title}</h1><p class="lead">{current.data.description}</p>

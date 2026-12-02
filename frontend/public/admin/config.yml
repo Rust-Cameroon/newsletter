@@ -1,6 +1,6 @@
 backend:
-  name: github
-  repo: Rust-Cameroon/newsletter
+  name: turbo-github
+  turbo_site_id: fcec3f8d-8841-4d49-965a-bc1702f1a134
   branch: main
 local_backend: true
 publish_mode: editorial_workflow
