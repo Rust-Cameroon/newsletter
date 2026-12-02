@@ -1,6 +1,6 @@
 # Rust Cameroon
 
-The community website is a static Astro site published on GitHub Pages at `https://rust-cameroon.github.io/newsletter/`. Articles and events are Markdown content collections, edited through Decap CMS. English pages live at the site root and French pages under `/fr/`.
+The community website is a static Astro site published on GitHub Pages at `https://rust-cameroon.github.io/newsletter/`. Articles, events, community members, and activities are Markdown content collections, edited through Decap CMS. English pages live at the site root and French pages under `/fr/`.
 
 ## Local development
 
@@ -15,7 +15,7 @@ npm run cms
 
 Open `http://localhost:4321/` and the local editorial desk at `http://localhost:4321/admin/`. The CMS proxy must run while editing locally. `npm run build` generates the site in `frontend/dist`.
 
-Articles and events live in `frontend/src/content/{articles,events}/{en,fr}`. Decap stores uploaded images in `frontend/public/uploads`; those images are committed with the content.
+Articles, events, members, and activities live in `frontend/src/content/{articles,events,members,activities}/{en,fr}`. The community pages at `/community/` and `/fr/community/` display these collections. Decap stores uploaded images in `frontend/public/uploads`; those images are committed with the content.
 
 ## Publishing
 

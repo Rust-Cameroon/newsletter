@@ -84,3 +84,33 @@ footer .bar div { display:flex; gap:1.25rem; }
 .comments { margin-top: 3.5rem; border-top: 3px solid var(--ink); padding-top: 1.5rem; }
 .comments h2 { font-size: 2.3rem; }
 .comments > p { margin: .5rem 0 1.5rem; }
+.community-hero { display:grid; grid-template-columns: 1.35fr .65fr; gap: 5%; align-items:center; padding-block: 4rem; }
+.community-hero h1 { margin-block: 1rem; }
+.community-mark { min-height: 26rem; background:#1f5551; color:#f1dd9e; display:flex; flex-direction:column; align-items:center; justify-content:center; transform:rotate(3deg); box-shadow:8px 8px 0 #d4d3bf; }
+.community-mark span { font:700 16rem/.9 var(--display); transform:rotate(-8deg); }
+.community-mark small { font: .9rem/1.4 var(--mono); text-align:center; letter-spacing:.15em; }
+.community-nav { display:flex; margin-left:0; gap:2.5rem; padding:1rem 0; border-top:3px solid var(--ink); border-bottom:1px solid var(--rule); }
+.community-nav a { text-decoration:none; font-weight:700; }
+.community-section { padding:3.5rem 0; border-bottom:1px solid var(--rule); }
+.community-section .eyebrow { margin-bottom:.5rem; }
+.community-section .empty { padding:2rem; background:#f3f0e6; }
+.member-grid,.activity-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.25rem; }
+.member-card,.activity-card { background:#f3f0e6; border:1px solid var(--rule); }
+.member-card img,.activity-card img,.member-monogram { width:100%; aspect-ratio:1.15; object-fit:cover; }
+.member-monogram { display:grid; place-items:center; font:700 7rem var(--display); background:#1f5551; color:#f1dd9e; }
+.member-card > div:last-child,.activity-card > div { padding:1.25rem; }
+.member-card h3,.activity-card h3 { font-size:2.2rem; margin:.3rem 0; }
+.member-role { color:var(--rust); font-weight:700; margin-bottom:.7rem; }
+.member-card a { display:inline-block; margin-top:1rem; }
+.community-list a { display:grid; grid-template-columns: 12rem 1fr 10rem; gap:1.5rem; padding:1.3rem 0; border-top:1px solid var(--rule); text-decoration:none; align-items:baseline; }
+.community-list strong { font:700 2rem var(--display); }
+.community-list time,.community-list span { font: .85rem var(--mono); }
+.activity-card img { aspect-ratio:1.6; }
+@media(max-width:700px) {
+ .community-hero { grid-template-columns:1fr; padding-block:2.5rem; }
+ .community-mark { min-height:14rem; }
+ .community-mark span { font-size:9rem; }
+ .community-nav { flex-wrap:wrap; gap:1rem 1.5rem; }
+ .member-grid,.activity-grid { grid-template-columns:1fr; }
+ .community-list a { grid-template-columns:1fr; gap:.25rem; }
+}

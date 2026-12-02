@@ -3,17 +3,20 @@ import { getCollection, render } from 'astro:content';
 import Shell from '../layouts/Shell.astro';
 import Postcard from '../components/Postcard.astro';
 import Comments from '../components/Comments.astro';
+import Community from '../components/Community.astro';
 import en from '../i18n/locales/en.json';
 import french from '../i18n/locales/fr.json';
 
 export async function getStaticPaths() {
   const articles = await getCollection('articles');
   const events = await getCollection('events');
+  const members = await getCollection('members');
+  const activities = await getCollection('activities');
   return ['en','fr'].flatMap(lang => {
     const prefix = lang === 'fr' ? 'fr/' : '';
-    const routes = ['', 'blog', 'events', 'about', ...[...articles,...events]
+    const routes = ['', 'blog', 'events', 'about', 'community', ...[...articles,...events,...members,...activities]
       .filter(entry => entry.id.startsWith(lang+'/'))
-      .map(entry => (entry.collection === 'articles' ? 'blog/' : 'events/') + entry.id.slice(3))];
+      .map(entry => (entry.collection === 'articles' ? 'blog/' : entry.collection === 'events' ? 'events/' : 'community/' + entry.collection + '/') + entry.id.slice(3))];
     return routes.map(route => ({ params: { path: prefix + route || undefined }, props: { lang, route } }));
   });
 }
@@ -22,16 +25,17 @@ const fr = lang === 'fr';
 const t = (english: string, local: string) => fr ? local : english;
 const siteBase = import.meta.env.BASE_URL.replace(/\/$/, '');
 const base = siteBase + (fr ? '/fr' : '');
-const [section,slug] = route.split('/');
+const [section,slug,detail] = route.split('/');
+const communityDetail = section === 'community' && detail;
 const isEvent = section === 'events';
-const entries = await getCollection(isEvent ? 'events' : 'articles');
+const entries = await getCollection(communityDetail ? slug : isEvent ? 'events' : 'articles');
 const items = entries.filter(e => e.id.startsWith(lang+'/')).sort((a,b)=>b.data.date.valueOf()-a.data.date.valueOf() || a.id.localeCompare(b.id));
-const current = slug ? items.find(e=>e.id===lang+'/'+slug) : undefined;
+const current = (communityDetail || slug) ? items.find(e=>e.id===lang+'/'+(detail || slug)) : undefined;
 const Content = current ? (await render(current)).Content : undefined;
-const otherPath = slug && !entries.some(e=>e.id===t('fr','en')+'/'+slug) ? section : route;
+const otherPath = slug && !entries.some(e=>e.id===t('fr','en')+'/'+(detail || slug)) ? section : route;
 const alternate = siteBase + (fr ? '' : '/fr') + '/' + (otherPath ? otherPath+'/' : '');
 const about = (fr ? french : en).about;
-const title = current?.data.title ?? ({blog:'Journal',events:t('Events','Événements'),about:about.title}[section] ?? t('Community journal','Journal communautaire'));
+const title = current && 'name' in current.data ? current.data.name : current?.data.title ?? ({blog:'Journal',events:t('Events','Événements'),community:t('Community','Communauté'),about:about.title}[section] ?? t('Community journal','Journal communautaire'));
 const intro = t('Field notes, practical guides, and gatherings from the Rust community in Cameroon.','Carnets de terrain, guides pratiques et rencontres de la communauté Rust au Cameroun.');
 const date = (d:Date)=>d.toLocaleDateString(fr?'fr-FR':'en-GB',{timeZone:'Africa/Douala',day:'numeric',month:'short',year:'numeric'});
 ---
@@ -41,13 +45,22 @@ const date = (d:Date)=>d.toLocaleDateString(fr?'fr-FR':'en-GB',{timeZone:'Africa
 <h1>{t('Rust, from','Rust, depuis')}<br/><em>{t('Cameroon.','le Cameroun.')}</em></h1>
 <p class="lead">{intro}</p><a class="button" href={base+'/blog/'}>{t('Explore the journal','Explorer le journal')}</a></div>
 <Postcard {fr}/></section>}
-{current && Content ? <article class="article">
+{communityDetail && current && Content ? <article class="article">
+<a class="back" href={base+'/community/'}>{t('Community','Communauté')}</a>
+<p class="eyebrow"><i></i>{slug === 'members' ? t('COMMUNITY MEMBER','MEMBRE DE LA COMMUNAUTÉ') : t('COMMUNITY ACTIVITY','ACTIVITÉ DE LA COMMUNAUTÉ')}</p>
+<h1>{'name' in current.data ? current.data.name : current.data.title}</h1>
+<p class="lead">{'bio' in current.data ? current.data.bio : current.data.description}</p>
+{'image' in current.data && current.data.image && <img class="cover" src={current.data.image} alt=""/>}
+<div class="prose"><Content/></div>
+</article>
+: current && Content ? <article class="article">
 <a class="back" href={base+'/'+section+'/'}>{isEvent?t('All events','Tous les événements'):t('All articles','Tous les articles')}</a>
 <p class="eyebrow"><i></i>{'category' in current.data ? current.data.category : current.data.location}</p>
 <h1>{current.data.title}</h1><p class="lead">{current.data.description}</p>
 <p class="meta">{date(current.data.date)} {'author' in current.data && ' / '+current.data.author}</p>
 {current.data.image && <img class="cover" src={current.data.image} alt=""/>}
 <div class="prose"><Content/></div>{!isEvent && <Comments {fr}/>}</article>
+: section==='community' ? <Community {lang} {base}/>
 : section==='about' ? <section class="about"><p class="eyebrow"><i></i>{t('The community','La communauté')}</p><h1>{about.title}</h1>
 <p class="lead">{about.subtitle}</p><div class="prose"><h2>{about.mission.title}</h2><p>{about.mission.content}</p><h2>{about.whatWeDo.title}</h2><ul>{about.whatWeDo.items.map(s=><li>{s}</li>)}</ul><a class="button" href="https://github.com/Rust-Cameroon">{t('Find us on GitHub','Retrouvez-nous sur GitHub')}</a></div></section>
 : <section class="listing"><div class="section-head">{section ? <h1>{title}</h1> : <h2>{t('Latest dispatches','Derniers articles')}</h2>}{!section && <a href={base+'/blog/'}>{t('All articles','Tous les articles')}</a>}</div>

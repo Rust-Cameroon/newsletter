@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+const { lang, base } = Astro.props;
+const fr = lang === 'fr';
+const t = (en: string, local: string) => fr ? local : en;
+const members = (await getCollection('members')).filter(e => e.id.startsWith(lang+'/'));
+const activities = (await getCollection('activities')).filter(e => e.id.startsWith(lang+'/')).sort((a,b) => b.data.date.valueOf()-a.data.date.valueOf());
+const events = (await getCollection('events')).filter(e => e.id.startsWith(lang+'/')).sort((a,b) => a.data.date.valueOf()-b.data.date.valueOf());
+const articles = (await getCollection('articles')).filter(e => e.id.startsWith(lang+'/')).sort((a,b) => b.data.date.valueOf()-a.data.date.valueOf());
+const date = (value: Date) => value.toLocaleDateString(fr ? 'fr-FR' : 'en-GB', {day:'numeric',month:'long',year:'numeric',timeZone:'Africa/Douala'});
+---
+<div class="community">
+<section class="community-hero">
+  <div><p class="eyebrow"><i></i>{t('RUST CAMEROON','RUST CAMEROUN')}</p><h1>{t('Build together.','Construire ensemble.')}<br/><em>{t('Grow together.','Grandir ensemble.')}</em></h1><p class="lead">{t('Meet the people sharing Rust across Cameroon. Explore our gatherings, projects, and the stories we create together.','Rencontrez les personnes qui font vivre Rust au Cameroun. Découvrez nos rencontres, projets et histoires communes.')}</p><a class="button" href="https://github.com/Rust-Cameroon">{t('Join us on GitHub','Rejoignez-nous sur GitHub')}</a></div>
+  <div class="community-mark" aria-hidden="true"><span>R</span><small>CAMEROON<br/>COMMUNITY</small></div>
+</section>
+<nav class="community-nav" aria-label={t('Community sections','Sections de la communauté')}><a href="#members">{t('Members','Membres')}</a><a href="#events">{t('Events','Événements')}</a><a href="#activities">{t('Activities','Activités')}</a><a href="#stories">{t('Stories','Articles')}</a></nav>
+<section id="members" class="community-section"><div class="section-head"><div><p class="eyebrow"><i></i>{t('THE PEOPLE','LES PERSONNES')}</p><h2>{t('Community members','Membres de la communauté')}</h2></div></div>
+{members.length ? <div class="member-grid">{members.map(member => <article class="member-card">
+{member.data.image ? <img src={member.data.image} alt={member.data.name} loading="lazy"/> : <div class="member-monogram" aria-hidden="true">{member.data.name.charAt(0)}</div>}
+<div><p class="meta">{member.data.location}</p><h3><a href={base+'/community/members/'+member.id.slice(3)+'/'}>{member.data.name}</a></h3><p class="member-role">{member.data.role}</p><p>{member.data.bio}</p>{member.data.link && <a href={member.data.link}>{t('View profile','Voir le profil')}</a>}</div>
+</article>)}</div> : <p class="empty">{t('Member profiles will appear here as the community shares them.','Les profils des membres apparaîtront ici au fil des contributions.')}</p>}
+</section>
+<section id="events" class="community-section"><div class="section-head"><div><p class="eyebrow"><i></i>{t('GET TOGETHER','SE RENCONTRER')}</p><h2>{t('Events','Événements')}</h2></div><a href={base+'/events/'}>{t('All events','Tous les événements')}</a></div>
+{events.length ? <div class="community-list">{events.slice(0,3).map(event => <a href={base+'/events/'+event.id.slice(3)+'/'}><time>{date(event.data.date)}</time><strong>{event.data.title}</strong><span>{event.data.location}</span></a>)}</div> : <p class="empty">{t('New events will be announced here.','Les prochains événements seront annoncés ici.')}</p>}
+</section>
+<section id="activities" class="community-section"><div class="section-head"><div><p class="eyebrow"><i></i>{t('WHAT WE DO','NOS ACTIVITÉS')}</p><h2>{t('From the community','Au cœur de la communauté')}</h2></div></div>
+{activities.length ? <div class="activity-grid">{activities.map(activity => <article class="activity-card">{activity.data.image && <img src={activity.data.image} alt="" loading="lazy"/>}<div><time class="meta">{date(activity.data.date)}</time><h3><a href={base+'/community/activities/'+activity.id.slice(3)+'/'}>{activity.data.title}</a></h3><p>{activity.data.description}</p></div></article>)}</div> : <p class="empty">{t('Meetups, workshops, and projects will be featured here.','Rencontres, ateliers et projets seront présentés ici.')}</p>}
+</section>
+<section id="stories" class="community-section"><div class="section-head"><div><p class="eyebrow"><i></i>{t('READ & LEARN','LIRE & APPRENDRE')}</p><h2>{t('Community stories','Articles de la communauté')}</h2></div><a href={base+'/blog/'}>{t('The journal','Le journal')}</a></div>
+<div class="cards">{articles.slice(0,2).map(article => <a class="card" href={base+'/blog/'+article.id.slice(3)+'/'}><p class="meta">{article.data.category}</p><h3>{article.data.title}</h3><p>{article.data.description}</p></a>)}</div>
+</section>
+</div>

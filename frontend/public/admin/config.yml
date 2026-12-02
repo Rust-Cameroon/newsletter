@@ -57,3 +57,51 @@ collections:
       - { name: image, label: Cover image, widget: image, required: false }
       - { name: location, label: Location, widget: string }
       - { name: body, label: Body, widget: markdown }
+  - name: members_en
+    label: "Members (EN)"
+    folder: frontend/src/content/members/en
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { name: name, label: Name, widget: string }
+      - { name: role, label: Role, widget: string }
+      - { name: location, label: Location, widget: string, required: false }
+      - { name: bio, label: Short bio, widget: text }
+      - { name: image, label: Portrait, widget: image, required: false }
+      - { name: link, label: Profile URL, widget: string, required: false }
+      - { name: body, label: Full story, widget: markdown, required: false }
+  - name: activities_en
+    label: "Activities (EN)"
+    folder: frontend/src/content/activities/en
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: description, label: Summary, widget: text }
+      - { name: date, label: Date, widget: datetime }
+      - { name: image, label: Photo, widget: image, required: false }
+      - { name: body, label: Story, widget: markdown }
+  - name: members_fr
+    label: "Members (FR)"
+    folder: frontend/src/content/members/fr
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { name: name, label: Name, widget: string }
+      - { name: role, label: Role, widget: string }
+      - { name: location, label: Location, widget: string, required: false }
+      - { name: bio, label: Short bio, widget: text }
+      - { name: image, label: Portrait, widget: image, required: false }
+      - { name: link, label: Profile URL, widget: string, required: false }
+      - { name: body, label: Full story, widget: markdown, required: false }
+  - name: activities_fr
+    label: "Activities (FR)"
+    folder: frontend/src/content/activities/fr
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: description, label: Summary, widget: text }
+      - { name: date, label: Date, widget: datetime }
+      - { name: image, label: Photo, widget: image, required: false }
+      - { name: body, label: Story, widget: markdown }
