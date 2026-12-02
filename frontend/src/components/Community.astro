@@ -27,7 +27,15 @@ const date = (value: Date) => value.toLocaleDateString(fr ? 'fr-FR' : 'en-GB', {
 {events.length ? <div class="community-list">{events.slice(0,3).map(event => <a href={base+'/events/'+event.id.slice(3)+'/'}><time>{date(event.data.date)}</time><strong>{event.data.title}</strong><span>{event.data.location}</span></a>)}</div> : <p class="empty">{t('New events will be announced here.','Les prochains événements seront annoncés ici.')}</p>}
 </section>
 <section id="activities" class="community-section"><div class="section-head"><div><p class="eyebrow"><i></i>{t('WHAT WE DO','NOS ACTIVITÉS')}</p><h2>{t('From the community','Au cœur de la communauté')}</h2></div></div>
-{activities.length ? <div class="activity-grid">{activities.map(activity => <article class="activity-card">{activity.data.image && <img src={imageUrl(activity.data.image)} alt="" loading="lazy"/>}<div>{activity.data.date && <time class="meta">{date(activity.data.date)}</time>}<h3><a href={base+'/community/activities/'+activity.id.slice(3)+'/'}>{activity.data.title}</a></h3><p>{activity.data.description}</p></div></article>)}</div> : <p class="empty">{t('Meetups, workshops, and projects will be featured here.','Rencontres, ateliers et projets seront présentés ici.')}</p>}
+{activities.length ? <div class="activity-list">{activities.map(activity => <article class="activity-feature">
+  {activity.data.date && <time class="meta">{date(activity.data.date)}</time>}
+  <h3><a href={base+'/community/activities/'+activity.id.slice(3)+'/'}>{activity.data.title}</a></h3>
+  <p>{activity.data.description}</p>
+  <div class="activity-gallery">
+    {activity.data.image && <img src={imageUrl(activity.data.image)} alt={activity.data.title} loading="lazy"/>}
+    {activity.data.gallery?.map(photo => <img src={imageUrl(photo.image)} alt={photo.alt} loading="lazy"/>)}
+  </div>
+</article>)}</div> : <p class="empty">{t('Meetups, workshops, and projects will be featured here.','Rencontres, ateliers et projets seront présentés ici.')}</p>}
 </section>
 <section id="stories" class="community-section"><div class="section-head"><div><p class="eyebrow"><i></i>{t('READ & LEARN','LIRE & APPRENDRE')}</p><h2>{t('Community stories','Articles de la communauté')}</h2></div><a href={base+'/blog/'}>{t('The journal','Le journal')}</a></div>
 <div class="cards">{articles.slice(0,2).map(article => <a class="card" href={base+'/blog/'+article.id.slice(3)+'/'}><p class="meta">{article.data.category}</p><h3>{article.data.title}</h3><p>{article.data.description}</p></a>)}</div>
