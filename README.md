@@ -25,6 +25,10 @@ Decap uses the GitHub backend with an editorial workflow. Production editing req
 
 The earlier checked-in post and event JSON files were empty. If a production server holds content, export and migrate it to Markdown before retiring that server.
 
+## Article subscriptions
+
+The English and French article feeds are available at `/rss.xml` and `/fr/rss.xml`. The subscribe links on the site open the corresponding feed, which updates when a new article is published. Readers can follow it in an RSS reader that provides notifications. Email newsletters require a feed-to-email provider and a public signup page. No email service is connected yet.
+
 ## Comments
 
 Articles embed Giscus and map each language route to a GitHub Discussion in the repository's Announcements category. Discussions are enabled. Install the [Giscus GitHub App](https://github.com/apps/giscus) for this repository to activate comments. Visitors sign in with GitHub to post.

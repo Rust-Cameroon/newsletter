@@ -114,3 +114,9 @@ footer .bar div { display:flex; gap:1.25rem; }
  .member-grid,.activity-grid { grid-template-columns:1fr; }
  .community-list a { grid-template-columns:1fr; gap:.25rem; }
 }
+
+.subscribe-link { font-size:.86rem; font-weight:700; text-align:center; text-decoration:none; background:var(--rust); color:white; padding:.55rem .8rem; border-radius:.2rem; }
+.subscribe-link:hover { color:white; background:var(--ink); }
+.feed-link { display:inline-block; margin-left:1rem; font-weight:700; }
+@media(max-width:950px) { .mast nav { gap:1rem; } .subscribe-link { order:4; } }
+@media(max-width:700px) { .subscribe-link { order:2; margin-left:auto; } .lang { order:2; margin-left:0; } .mast nav { order:3; } .feed-link { margin:.9rem 0 0; display:block; } }
