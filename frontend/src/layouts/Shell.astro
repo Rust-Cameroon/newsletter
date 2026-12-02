@@ -21,7 +21,6 @@ const links = [['community', fr ? 'Communauté' : 'Community'], ['blog', 'Journa
 <header class="mast"><div class="wrap bar">
 <a class="brand" href={base+'/'}><img src={siteBase + "/assets/rustcm.svg"} alt="" width="42" height="42"/>Rust Cameroon</a>
 <nav aria-label={fr ? 'Navigation principale' : 'Main navigation'}>{links.map(([path,label])=><a aria-current={section===path?'page':undefined} href={base+'/'+path+'/'}>{label}</a>)}</nav>
-<a class="subscribe-link" href={base + "/rss.xml"}>{fr ? "Suivre les articles" : "Get article updates"}</a>
 <a class="lang" href={alternate} lang={fr?'en':'fr'} hreflang={fr?'en':'fr'} aria-label={fr?'Read in English':'Lire en français'}>{fr?'EN':'FR'}</a>
 </div></header>
 <main id="main" class="wrap"><slot/></main>
