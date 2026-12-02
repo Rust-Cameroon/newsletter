@@ -26,7 +26,7 @@ export const collections = {
   }),
   activities: defineCollection({
     loader: glob({ pattern: '**/*.md', base: './src/content/activities' }),
-    schema: z.object(fields),
+    schema: z.object({ ...fields, date: z.coerce.date().optional(), gallery: z.array(z.object({ image: z.string(), alt: z.string() })).optional() }),
   }),
   events: defineCollection({
     loader: glob({ pattern: '**/*.md', base: './src/content/events' }),

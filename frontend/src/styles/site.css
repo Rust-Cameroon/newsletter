@@ -120,3 +120,8 @@ footer .bar div { display:flex; gap:1.25rem; }
 .feed-link { display:inline-block; margin-left:1rem; font-weight:700; }
 @media(max-width:950px) { .mast nav { gap:1rem; } .subscribe-link { order:4; } }
 @media(max-width:700px) { .subscribe-link { order:2; margin-left:auto; } .lang { order:2; margin-left:0; } .mast nav { order:3; } .feed-link { margin:.9rem 0 0; display:block; } }
+.prose img { display:block; width:100%; height:auto; margin:1.5rem 0 .4rem; }
+
+.activity-gallery { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-top:2rem; }
+.activity-gallery img { width:100%; height:100%; object-fit:cover; }
+@media(max-width:700px) { .activity-gallery { grid-template-columns:1fr; } }

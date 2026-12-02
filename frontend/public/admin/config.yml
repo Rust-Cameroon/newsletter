@@ -5,7 +5,7 @@ backend:
 local_backend: true
 publish_mode: editorial_workflow
 media_folder: frontend/public/uploads
-public_folder: /newsletter/uploads
+public_folder: /uploads
 collections:
   - name: articles_en
     label: "Articles (EN)"
@@ -78,8 +78,15 @@ collections:
     fields:
       - { name: title, label: Title, widget: string }
       - { name: description, label: Summary, widget: text }
-      - { name: date, label: Date, widget: datetime }
+      - { name: date, label: Date, widget: datetime, required: false }
       - { name: image, label: Photo, widget: image, required: false }
+      - name: gallery
+        label: Gallery
+        widget: list
+        required: false
+        fields:
+          - { name: image, label: Photo, widget: image }
+          - { name: alt, label: Photo description, widget: string }
       - { name: body, label: Story, widget: markdown }
   - name: members_fr
     label: "Members (FR)"
@@ -102,6 +109,13 @@ collections:
     fields:
       - { name: title, label: Title, widget: string }
       - { name: description, label: Summary, widget: text }
-      - { name: date, label: Date, widget: datetime }
+      - { name: date, label: Date, widget: datetime, required: false }
       - { name: image, label: Photo, widget: image, required: false }
+      - name: gallery
+        label: Gallery
+        widget: list
+        required: false
+        fields:
+          - { name: image, label: Photo, widget: image }
+          - { name: alt, label: Photo description, widget: string }
       - { name: body, label: Story, widget: markdown }
