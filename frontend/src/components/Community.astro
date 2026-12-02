@@ -5,7 +5,6 @@ const fr = lang === 'fr';
 const t = (en: string, local: string) => fr ? local : en;
 const activities = (await getCollection('activities')).filter(e => e.id.startsWith(lang+'/')).sort((a,b) => (b.data.date?.valueOf() ?? 0)-(a.data.date?.valueOf() ?? 0));
 const events = (await getCollection('events')).filter(e => e.id.startsWith(lang+'/')).sort((a,b) => a.data.date.valueOf()-b.data.date.valueOf());
-const articles = (await getCollection('articles')).filter(e => e.id.startsWith(lang+'/')).sort((a,b) => b.data.date.valueOf()-a.data.date.valueOf());
 const siteBase = import.meta.env.BASE_URL.replace(/\/$/, '');
 const imageUrl = (path: string) => path.startsWith('/uploads/') ? siteBase + path : path;
 const date = (value: Date) => value.toLocaleDateString(fr ? 'fr-FR' : 'en-GB', {day:'numeric',month:'long',year:'numeric',timeZone:'Africa/Douala'});
@@ -17,7 +16,7 @@ const date = (value: Date) => value.toLocaleDateString(fr ? 'fr-FR' : 'en-GB', {
     width="1024" height="768"
     alt={t('Rust Cameroon members gathered outdoors at 237 Hackfest', 'Des membres de Rust Cameroun réunis en plein air au 237 Hackfest')}/>
 </section>
-<nav class="community-nav" aria-label={t('Community sections','Sections de la communauté')}><a href="#events">{t('Events','Événements')}</a><a href="#activities">{t('Activities','Activités')}</a><a href="#stories">{t('Stories','Articles')}</a></nav>
+<nav class="community-nav" aria-label={t('Community sections','Sections de la communauté')}><a href="#events">{t('Events','Événements')}</a><a href="#activities">{t('Activities','Activités')}</a></nav>
 <section id="events" class="community-section"><div class="section-head"><div><p class="eyebrow"><i></i>{t('GET TOGETHER','SE RENCONTRER')}</p><h2>{t('Events','Événements')}</h2></div><a href={base+'/events/'}>{t('All events','Tous les événements')}</a></div>
 {events.length ? <div class="community-list">{events.slice(0,3).map(event => <a href={base+'/events/'+event.id.slice(3)+'/'}><time>{date(event.data.date)}</time><strong>{event.data.title}</strong><span>{event.data.location}</span></a>)}</div> : <p class="empty">{t('New events will be announced here.','Les prochains événements seront annoncés ici.')}</p>}
 </section>
@@ -31,8 +30,5 @@ const date = (value: Date) => value.toLocaleDateString(fr ? 'fr-FR' : 'en-GB', {
     {activity.data.gallery?.map(photo => <img src={imageUrl(photo.image)} alt={photo.alt} loading="lazy"/>)}
   </div>
 </article>)}</div> : <p class="empty">{t('Meetups, workshops, and projects will be featured here.','Rencontres, ateliers et projets seront présentés ici.')}</p>}
-</section>
-<section id="stories" class="community-section"><div class="section-head"><div><p class="eyebrow"><i></i>{t('READ & LEARN','LIRE & APPRENDRE')}</p><h2>{t('Community stories','Articles de la communauté')}</h2></div><a href={base+'/blog/'}>{t('The journal','Le journal')}</a></div>
-<div class="cards">{articles.slice(0,2).map(article => <a class="card" href={base+'/blog/'+article.id.slice(3)+'/'}><p class="meta">{article.data.category}</p><h3>{article.data.title}</h3><p>{article.data.description}</p></a>)}</div>
 </section>
 </div>
