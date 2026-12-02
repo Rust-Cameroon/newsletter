@@ -10,4 +10,3 @@ gallery:
 ---
 
 Rust Cameroun était présent au 237 Hackfest. Ces photos montrent des membres réunis lors de l'événement et une présentation en cours.
-

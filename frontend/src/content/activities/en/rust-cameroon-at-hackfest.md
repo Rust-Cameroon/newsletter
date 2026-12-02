@@ -10,4 +10,3 @@ gallery:
 ---
 
 Rust Cameroon was at 237 Hackfest. These photos show members together at the event and a presentation in progress.
-
