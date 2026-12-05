@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /newsletter/admin/
-Sitemap: https://rust-cameroon.github.io/newsletter/sitemap.xml
+Disallow: /admin/
+Sitemap: https://rustcameroun.com/sitemap.xml

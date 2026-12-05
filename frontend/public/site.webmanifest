@@ -2,19 +2,19 @@
   "name": "Rust Cameroon/Cameroun - Building the Future with Rust",
   "short_name": "Rust Cameroon",
   "description": "Join the vibrant Rust community in Cameroon/Cameroun. Learn, share, and build amazing projects with Rust programming language.",
-  "start_url": "/newsletter/",
+  "start_url": "/",
   "display": "standalone",
   "background_color": "#faf8f1",
   "theme_color": "#152c29",
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "/newsletter/favicon.ico",
+      "src": "/favicon.ico",
       "sizes": "16x16 32x32",
       "type": "image/x-icon"
     },
     {
-      "src": "/newsletter/favicon.svg",
+      "src": "/favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml"
     }
