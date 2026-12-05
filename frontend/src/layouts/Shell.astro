@@ -4,8 +4,18 @@ import '@fontsource/dm-sans/latin-700.css';
 import '@fontsource/barlow-condensed/latin-700.css';
 import '@fontsource/space-mono/latin-400.css';
 import '../styles/site.css';
-const { lang, title, description, alternate, section } = Astro.props;
+const { lang, title, description, alternate, hasTranslation, section } = Astro.props;
 const fr = lang === 'fr';
+const siteName = fr ? 'Rust Cameroun' : 'Rust Cameroon';
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const translatedUrl = new URL(alternate, Astro.site).href;
+const siteData = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Rust Cameroon',
+  alternateName: 'Rust Cameroun',
+  url: new URL('/', Astro.site).href,
+};
 const siteBase = import.meta.env.BASE_URL.replace(/\/$/, '');
 const base = siteBase + (fr ? '/fr' : '');
 const links = [['community', fr ? 'Communauté' : 'Community'], ['blog', 'Journal'], ['events', fr ? 'Événements' : 'Events'], ['about', fr ? 'À propos' : 'About']];
@@ -13,8 +23,11 @@ const links = [['community', fr ? 'Communauté' : 'Community'], ['blog', 'Journa
 <!doctype html>
 <html lang={lang}><head>
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
-<meta name="description" content={description}/><title>{title} · Rust Cameroon</title>
-<link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)}/><link rel="alternate" hreflang={fr ? "en" : "fr"} href={new URL(alternate, Astro.site)}/>
+<meta name="description" content={description}/><title>{title} · {siteName}</title>
+<link rel="canonical" href={canonical}/>
+{hasTranslation && <><link rel="alternate" hreflang={lang} href={canonical}/><link rel="alternate" hreflang={fr ? 'en' : 'fr'} href={translatedUrl}/></>}
+<meta property="og:site_name" content={siteName}/><meta property="og:title" content={`${title} · ${siteName}`}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/>
+{Astro.url.pathname === '/' && <script type="application/ld+json" set:html={JSON.stringify(siteData)} />}
 <link rel="icon" href={siteBase + "/assets/rustcm.svg"}/><link rel="alternate" type="application/rss+xml" title={fr ? "Articles Rust Cameroun" : "Rust Cameroon articles"} href={base + "/rss.xml"}/>
 </head><body>
 <a class="skip" href="#main">{fr ? 'Aller au contenu' : 'Skip to content'}</a>

@@ -1,6 +1,6 @@
 # Rust Cameroon
 
-The community website is a static Astro site published on GitHub Pages at `https://rust-cameroon.github.io/newsletter/`. Articles, events, community members, and activities are Markdown content collections, edited through Decap CMS. English pages live at the site root and French pages under `/fr/`.
+The community website is a static Astro site published on GitHub Pages at `https://rustcameroun.com/`. Articles, events, community members, and activities are Markdown content collections, edited through Decap CMS. English pages live at the site root and French pages under `/fr/`.
 
 ## Local development
 
@@ -19,7 +19,7 @@ Articles, events, members, and activities live in `frontend/src/content/{article
 
 ## Publishing
 
-The [Pages workflow](.github/workflows/deploy.yml) builds and deploys on changes to `main`. Set the repository's Pages source to **GitHub Actions**. The workflow uses the project path `/newsletter/`. For a custom domain, update Astro's `site` and `base` settings, the CMS media URL, and the sitemap URL before switching DNS.
+The [Pages workflow](.github/workflows/deploy.yml) builds and deploys on changes to `main`. Set the repository's Pages source to **GitHub Actions**. The site uses `https://rustcameroun.com/` as its custom domain.
 
 Production editors sign in through Decap Turbo. Grant editors access to the Turbo site and register its production admin URL in the Turbo dashboard. Published content commits to GitHub and triggers the Pages workflow.
 
