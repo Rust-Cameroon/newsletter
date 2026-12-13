@@ -7,6 +7,7 @@ description: >-
 
   A browser sends a request. A server replies. That model is enough for a fast database read or a small update. It becomes awkward when the request starts a cloud instance, imports a large file, or waits for another service. The client may disconnect, the reverse proxy may time out, or the server may restart. Keeping the HTTP connection open does not make the work durable.
 date: 2026-12-13T21:59:00.000+01:00
+image: frontend/public/uploads/screenshot-2026-12-13-at-22.21.46.png
 category: Server Design
 author: Christian Yemele
 ---
