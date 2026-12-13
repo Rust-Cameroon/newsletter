@@ -9,6 +9,8 @@ const fr = lang === 'fr';
 const siteName = fr ? 'Rust Cameroun' : 'Rust Cameroon';
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const translatedUrl = new URL(alternate, Astro.site).href;
+const shareImage = new URL('/share-preview.png', Astro.site).href;
+const shareImageAlt = fr ? 'Logo Rust Cameroun sur une carte de présentation de la communauté' : 'Rust Cameroon logo on a community link preview';
 const siteData = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
@@ -26,9 +28,12 @@ const links = [['community', fr ? 'Communauté' : 'Community'], ['blog', 'Journa
 <meta name="description" content={description}/><title>{title} · {siteName}</title>
 <link rel="canonical" href={canonical}/>
 {hasTranslation && <><link rel="alternate" hreflang={lang} href={canonical}/><link rel="alternate" hreflang={fr ? 'en' : 'fr'} href={translatedUrl}/></>}
+<meta property="og:type" content="website"/><meta property="og:locale" content={fr ? 'fr_CM' : 'en_CM'}/>
 <meta property="og:site_name" content={siteName}/><meta property="og:title" content={`${title} · ${siteName}`}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/>
+<meta property="og:image" content={shareImage}/><meta property="og:image:type" content="image/png"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content={shareImageAlt}/>
+<meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content={`${title} · ${siteName}`}/><meta name="twitter:description" content={description}/><meta name="twitter:image" content={shareImage}/><meta name="twitter:image:alt" content={shareImageAlt}/>
 {Astro.url.pathname === '/' && <script type="application/ld+json" set:html={JSON.stringify(siteData)} />}
-<link rel="icon" href={siteBase + "/assets/rustcm.svg"}/><link rel="alternate" type="application/rss+xml" title={fr ? "Articles Rust Cameroun" : "Rust Cameroon articles"} href={base + "/rss.xml"}/>
+<link rel="icon" type="image/svg+xml" href={siteBase + "/assets/rustcm.svg"}/><link rel="alternate icon" type="image/x-icon" href={siteBase + "/favicon.ico"}/><link rel="apple-touch-icon" href={siteBase + "/icon-192.png"}/><link rel="manifest" href={siteBase + "/site.webmanifest"}/><link rel="alternate" type="application/rss+xml" title={fr ? "Articles Rust Cameroun" : "Rust Cameroon articles"} href={base + "/rss.xml"}/>
 </head><body>
 <a class="skip" href="#main">{fr ? 'Aller au contenu' : 'Skip to content'}</a>
 <header class="mast"><div class="wrap bar">
